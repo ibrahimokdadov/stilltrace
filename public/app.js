@@ -1,4 +1,4 @@
-import { SearchDeck } from "./search-deck.js";
+import { SearchDeck } from "./search-deck.js?v=guided-2";
 import { verdict } from "./core.js";
 import { load, save, walk, isVideo, clearIndices } from "./store.js";
 import { imageData, reader } from "./media.js";
@@ -72,6 +72,7 @@ function sharpen(c, s, epoch) {
 }
 function resetResults() {
   deck.clear();
+  text("repeat", "Search again");
   endPreview();
   queryEpoch++;
   searchCtrl?.abort();
@@ -179,6 +180,10 @@ function drawIndex() {
     void search();
 }
 function preparing() {
+  if (listMode === "demo" && !current) {
+    show("search-area", false); show("welcome", true);
+    $("query-img").removeAttribute("src"); text("query-type", "Image search");
+  }
   $("sample2").disabled = false;
   text("sample2", "Try the demo →");
   folderEpoch++;
@@ -227,9 +232,8 @@ async function startList(entries, name, epoch) {
   entries.sort((a, b) => a.id.localeCompare(b.id));
   $("errors").querySelector("ul").replaceChildren();
   const fresh = sessionStorage.getItem("stilltrace-fresh") === "1";
-  const demoRun = listMode === "demo";
-  if (fresh && !demoRun) sessionStorage.removeItem("stilltrace-fresh");
-  l.finished = l.run(entries, fresh || demoRun, demoRun);
+  if (fresh) sessionStorage.removeItem("stilltrace-fresh");
+  l.finished = l.run(entries, fresh);
   await l.finished;
   if (
     l === lib &&
@@ -362,57 +366,40 @@ $("reconnect").onclick = async () => {
     alertMsg(e.message);
   }
 };
+const demoPath = "demo/travel/";
+const sampleCards = [31,32,33,34,35].map(n => {
+  const name = `CAM_00${n}`;
+  return {id: name + ".mp4", poster: demoPath + name + ".jpg"};
+});
+const sampleMatch = {id: "CAM_0034.mp4", t: 1.5, image: demoPath + "screenshot.jpg"};
 async function demo() {
-  const epoch = preparing();
+  preparing();
+  const epoch = queryEpoch;
   listMode = "demo";
-  $("sample2").disabled = true;
-  text("sample2", "Scanning sample films…");
-  const initialRead = activeFileRead;
+  root = null; fallbackFiles = [];
   if (current) URL.revokeObjectURL(current.url);
   current = null;
-  show("search-area", false);
-  show("welcome", true);
-  demoFocus("index-panel");
-  root = null;
-  fallbackFiles = [];
-  show("reconnect", false);
+  show("reconnect", false); show("welcome", false); show("search-area", true);
   text("library-name", "Travel footage");
-  try {
-    const names = ["CAM_0031.mp4", "CAM_0032.mp4", "CAM_0033.mp4", "CAM_0034.mp4", "CAM_0035.mp4"];
-    const files = await Promise.all(
-      names.map(async (n) => {
-        const res = await fetch(`demo/travel/${n}`);
-        if (!res.ok) throw Error("Sample video unavailable");
-        const f = new File([await res.blob()], n, {
-          type: "video/mp4",
-          lastModified: 1,
-        });
-        return { id: f.name, getFile: async () => f };
-      }),
-    );
-    if (epoch !== folderEpoch) return;
-    const ready = startList(files, "Travel footage", epoch);
-    const r = await fetch("demo/travel/screenshot.jpg");
-    if (!r.ok) throw Error("Sample frame unavailable");
-    const blob = await r.blob();
-    await ready;
-    if (epoch === folderEpoch && initialRead === activeFileRead)
-      await chooseQuery(
-        new File([blob], "Screenshot.jpg", { type: "image/jpeg" }), true,
-      );
-  } catch (e) {
-    if (epoch === folderEpoch) {
-      alertMsg(e.message);
-      if (!lib) {
-        scanMode("error");
-        text("availability", "");
-        text("index-status", "Could not open sample library");
-      }
-    }
-  }
-  finally {
-    if (epoch === folderEpoch) { $("sample2").disabled = false; text("sample2", "Try the demo →"); }
-  }
+  text("library-description", "Sample folder ? 5 videos");
+  scanMode("active", "DEMO");
+  text("index-status", "Guided preview");
+  text("availability", "5 sample clips ? no indexing");
+  $("query-img").src = sampleMatch.image;
+  text("query-type", "Sample screenshot"); text("state-badge", "GUIDED DEMO");
+  text("result-title", "Comparing sample frames?");
+  deck.start(sampleCards, true);
+  demoFocus("search-area");
+  if (!deck.motion.matches) await new Promise(resolve => setTimeout(resolve, deck.browseMs));
+  if (epoch !== queryEpoch) return;
+  selected = sampleMatch;
+  deck.finish(selected);
+  scanMode("ready"); text("index-status", "Demo complete");
+  text("state-badge", "DEMO MATCH"); text("result-title", selected.id);
+  text("result-note", "This sample screenshot comes from the boardwalk clip. Choose your own folder for a real search.");
+  $("match-img").src = selected.image; show("match-img", true); show("empty-match", false);
+  text("open-original", `?  Play near ${clock(selected.t)}`); show("open-original", true);
+  text("repeat", "Replay demo"); show("repeat", true);
 }
 function demoFocus(id) {
   $(id).scrollIntoView({block:"nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
@@ -421,6 +408,10 @@ function demoFocus(id) {
 $("sample2").onclick = demo;
 async function chooseQuery(f, guided = false) {
   if (!f) return;
+  if (listMode === "demo") {
+    preparing(); listMode = ""; show("index-panel", false);
+    text("library-name", "Your footage"); text("library-description", "Choose a video folder to search.");
+  }
   const id = ++activeFileRead;
   try {
     const q = await imageData(f);
@@ -577,7 +568,7 @@ async function search(guided = false) {
     }
   }
 }
-$("repeat").onclick = () => search(listMode === "demo");
+$("repeat").onclick = () => listMode === "demo" ? demo() : search();
 $("refine").onclick = async () => {
   deck.clear();
   const s = selected,
@@ -608,17 +599,18 @@ $("refine").onclick = async () => {
 $("open-original").onclick = async () => {
   const s = selected,
     c = lib?.clips.get(s?.id);
-  if (!c) return;
+  const sample = listMode === "demo" && s === sampleMatch;
+  if (!c && !sample) return;
   stopPlayer();
   const video = $("original");
-  text("player-title", basename(c.id));
+  text("player-title", basename(s.id));
   text("player-note", `Original file · starting near ${clock(s.t)}`);
-  playerURL = URL.createObjectURL(c.file);
+  if (!sample) playerURL = URL.createObjectURL(c.file);
   video.onloadedmetadata = () => {
     video.currentTime = Math.min(s.t, Math.max(0, video.duration - 0.04));
     video.play().catch(() => {});
   };
-  video.src = playerURL;
+  video.src = sample ? demoPath + s.id : playerURL;
   $("player").showModal();
 };
 $("close-player").onclick = stopPlayer;

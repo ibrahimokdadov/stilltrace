@@ -12,7 +12,7 @@ node server.mjs
 
 Open `http://127.0.0.1:8794/`. The server defaults to the loopback address; set `PORT` to change the port. No `npm install` or build step is needed. Open in a regular desktop browser if your embedded browser restricts folder selection. Tested with desktop Chrome on Windows.
 
-- **Try the demo** runs the actual index and search engine on five bundled photorealistic travel clips and a 160-pixel-wide screenshot extracted from the boardwalk clip. No access to your files is needed.
+- **Try the demo** is a simulated walkthrough using five poster images and a preset boardwalk screenshot match. No indexing takes place; only pressing Play loads the matching video. No access to your files is needed.
 - **Choose folder** imports video files from that location (subfolders optional). Read-only permission is sufficient. When supported, the browser can remember a folder handle; reconnecting can require a new permission prompt. The basic folder picker works without persistent handles: reselect the folder and its cached index is reused. **Check for folder changes** discovers added/changed/removed videos; there is no background folder watcher.
 - **Drop, paste, or choose a screenshot.** Compare it with the source preview, select another candidate if needed, use **Refine timestamp** for a finer local check, or **Play near [timestamp]** to open the file at that moment. The timestamp is a visual estimate, not an edit decision list or an exact frame guarantee.
 - You can search while scanning and pause/resume. A partial no-match result is labeled as such and the current query is rerun when indexing finishes. Multiple exports that contain the same shot may appear as alternatives rather than one arbitrary winner.

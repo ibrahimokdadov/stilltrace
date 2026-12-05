@@ -85,7 +85,7 @@ export class Library {
       this.cacheWarning = true;
     }
   }
-  async run(files, fresh = false, demoPace = false) {
+  async run(files, fresh = false) {
     const sig = this.controller.signal;
     try {
       await this.engine.call("reset");
@@ -162,7 +162,6 @@ export class Library {
           this.skipped.push({ id: entry.id, reason: e.message });
         }
         this.update();
-        if (demoPace) await pause(850);
         await nextTick();
       }
       check(sig);
@@ -183,7 +182,6 @@ export class Library {
           });
         }
         this.update();
-        if (demoPace) await pause(850);
         await nextTick();
       }
       check(sig);
