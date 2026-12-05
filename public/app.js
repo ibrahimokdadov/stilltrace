@@ -378,7 +378,7 @@ async function demo() {
   show("reconnect", false);
   text("library-name", "Travel footage");
   try {
-    const names = Array.from(document.querySelectorAll("[data-demo-file]"), row => row.dataset.demoFile);
+    const names = ["CAM_0031.mp4", "CAM_0032.mp4", "CAM_0033.mp4", "CAM_0034.mp4", "CAM_0035.mp4"];
     const files = await Promise.all(
       names.map(async (n) => {
         const res = await fetch(`demo/travel/${n}`);

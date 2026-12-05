@@ -304,10 +304,19 @@ progress {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-.demo-case {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;padding:16px;background:var(--inset);border:1px solid var(--line);border-radius:6px;align-items:center;}
-.demo-clue {display:grid;justify-items:center;gap:6px}.demo-clue img {display:block;width:auto;max-width:100%;height:190px;object-fit:contain}.demo-clue figcaption {text-align:center;letter-spacing:.02em;}
-.folder-label {display:flex;gap:8px;align-items:center;font-weight:650}.folder-label svg {width:19px;height:19px;stroke:var(--accent);fill:none;stroke-width:1.6}.folder-label small {margin-left:auto;font-size:12px;white-space:nowrap}.demo-folder ul {padding:0;margin:6px 0 0;list-style:none}.demo-folder li {display:flex;align-items:center;gap:10px;padding:4px 0;border-top:1px solid var(--line);font:13px ui-monospace,Consolas,monospace}.demo-folder img {width:42px;height:30px;object-fit:cover;border-radius:2px}.nav .chip i {display:inline-block;width:6px;height:6px;border-radius:50%;background:#95e6ed}
-@media(max-width:520px){.demo-case{gap:10px;padding:10px;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.demo-folder img{width:30px}.folder-label{flex-wrap:wrap;gap:4px}.folder-label small{margin-left:0}.demo-clue img{height:auto;width:100%}}
+/* The sample rack uses real footage on three offset film gates. */
+.poster {position:relative; isolation:isolate; overflow:hidden; border:1px solid #414664; border-radius:5px; background:radial-gradient(ellipse at 91% 98%,#503331,transparent 43%),radial-gradient(ellipse at 52% 48%,#293657,#111525 75%);}
+.rack-art {display:block;width:100%;height:clamp(205px,22vw,295px);font-family:Consolas,monospace;}
+.rack-label,.rack-legend {font:600 10px/1.3 Consolas,monospace;letter-spacing:.08em;}
+.rack-label {position:absolute;top:12px;left:14px;color:#e0e7fa;display:flex;gap:7px;align-items:center;}
+.rack-lamp,.nav .chip i {display:inline-block;width:6px;height:6px;border-radius:50%;background:#95e6ed;box-shadow:0 0 8px #74dbf390;}
+.rack-legend {display:flex;justify-content:space-between;gap:4px;padding:10px 14px;border-top:1px solid #41465b;background:#101321;color:#b8c2df;letter-spacing:0;}
+.rack-legend span:last-child {color:#ffb99e;}
+.rack-signal {stroke-dasharray:28 570;animation:route-light 3.8s linear infinite;filter:drop-shadow(0 0 3px #58b7ff);}
+.plane-2 {animation:gate-lift 3.8s ease-in-out infinite;}
+@keyframes route-light {from{stroke-dashoffset:32}to{stroke-dashoffset:-566}}
+@keyframes gate-lift {0%,38%,100%{transform:translateY(0)}68%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.rack-signal,.plane-2{animation:none}}
 .demo-row {
   margin-top: 14px;
 }
