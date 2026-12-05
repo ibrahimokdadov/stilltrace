@@ -376,29 +376,29 @@ async function demo() {
   root = null;
   fallbackFiles = [];
   show("reconnect", false);
-  text("library-name", "Sample archive");
+  text("library-name", "Travel footage");
   try {
-    const names = ["cedar-valley", "ember-dunes", "tidal-blue"];
+    const names = Array.from(document.querySelectorAll("[data-demo-file]"), row => row.dataset.demoFile);
     const files = await Promise.all(
       names.map(async (n) => {
-        const res = await fetch(`demo/${n}.webm`);
+        const res = await fetch(`demo/travel/${n}`);
         if (!res.ok) throw Error("Sample video unavailable");
-        const f = new File([await res.blob()], n + ".webm", {
-          type: "video/webm",
+        const f = new File([await res.blob()], n, {
+          type: "video/mp4",
           lastModified: 1,
         });
         return { id: f.name, getFile: async () => f };
       }),
     );
     if (epoch !== folderEpoch) return;
-    const ready = startList(files, "Sample archive", epoch);
-    const r = await fetch("demo/sample-frame.jpg");
+    const ready = startList(files, "Travel footage", epoch);
+    const r = await fetch("demo/travel/screenshot.jpg");
     if (!r.ok) throw Error("Sample frame unavailable");
     const blob = await r.blob();
     await ready;
     if (epoch === folderEpoch && initialRead === activeFileRead)
       await chooseQuery(
-        new File([blob], "160px-cedar-frame.jpg", { type: "image/jpeg" }), true,
+        new File([blob], "Screenshot.jpg", { type: "image/jpeg" }), true,
       );
   } catch (e) {
     if (epoch === folderEpoch) {
