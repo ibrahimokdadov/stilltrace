@@ -10,7 +10,6 @@ const mime = {
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css",
   ".svg": "image/svg+xml",
-  ".mp4": "video/mp4",
   ".webm": "video/webm",
   ".jpg": "image/jpeg",
   ".json": "application/json",

@@ -21,7 +21,7 @@ export class SearchDeck {
     this.host.dataset.stage = 'browse';
     this.cards = [];
     for (const clip of clips.values()) {
-      if (clip.samples && !clip.samples.length) continue;
+      if (!clip.samples.length) continue;
       const card = document.createElement('div');
       card.className = 'video-card';
       const image = document.createElement('img');
