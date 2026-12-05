@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.tmp
+
+.env*
+*.pem
+*.key
+*.stilltrace.gz
+*.log
+node_modules/
+private/

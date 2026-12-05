@@ -1,0 +1,292 @@
+{
+  "environment": "Desktop Chrome; local picker fallback; in-memory retrieval + aligned source-proxy verification and preview creation; excludes screenshot read/paint, OS caches not cleared.",
+  "clips": 12,
+  "video_seconds": 180.5,
+  "native_preindex_s": 17.86,
+  "cold_index_s": 0.18,
+  "reconnect_s": 0.13,
+  "index": "12 of 12 searchable \u00b7 252 frames \u00b7 0 reused \u00b7 12 prebuilt",
+  "search_median_ms": 12.0,
+  "search_p95_ms": 21,
+  "groups": {
+    "thumbnail": {
+      "n": 12,
+      "found_correct": 12,
+      "false_confident": 0,
+      "possible": 0,
+      "no_match": 0
+    },
+    "crop_caption": {
+      "n": 12,
+      "found_correct": 12,
+      "false_confident": 0,
+      "possible": 0,
+      "no_match": 0
+    },
+    "outside": {
+      "n": 8,
+      "found_correct": 0,
+      "false_confident": 0,
+      "possible": 1,
+      "no_match": 7
+    }
+  },
+  "trials": [
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 83
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 15
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.42,
+      "ms": 21
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 12
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 13
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 15
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.42,
+      "ms": 14
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.08,
+      "ms": 13
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 12
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 14
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.42,
+      "ms": 12
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 12
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 12
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.08,
+      "ms": 13
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 11
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.42,
+      "ms": 12
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 12
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 13
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 12
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.12,
+      "ms": 12
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.08,
+      "ms": 11
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 4.08,
+      "ms": 13
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.38,
+      "ms": 12
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.42,
+      "ms": 12
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 11
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 12
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 12
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 7
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 12
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 7
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 15
+    },
+    {
+      "kind": "outside",
+      "state": "POSSIBLE SOURCES",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 12
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "stilltrace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Find original video moments from a screenshot, entirely on your device.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "preindex": "node tools/preindex.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "environment": "Desktop Chrome; local picker fallback; engine search + candidate decode/verification; excludes screenshot read/paint, OS caches not cleared.",
+  "clips": 12,
+  "video_seconds": 180.5,
+  "cold_index_s": 118.08,
+  "reconnect_s": 0.13,
+  "index": "12 of 12 searchable \u00b7 123 frames \u00b7 0 reused",
+  "search_median_ms": 9776.5,
+  "search_p95_ms": 14346,
+  "groups": {
+    "thumbnail": {
+      "n": 12,
+      "found_correct": 10,
+      "false_confident": 0,
+      "possible": 1,
+      "no_match": 1
+    },
+    "crop_caption": {
+      "n": 12,
+      "found_correct": 1,
+      "false_confident": 0,
+      "possible": 5,
+      "no_match": 6
+    },
+    "outside": {
+      "n": 8,
+      "found_correct": 0,
+      "false_confident": 0,
+      "possible": 0,
+      "no_match": 8
+    }
+  },
+  "trials": [
+    {
+      "kind": "thumbnail",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 13450
+    },
+    {
+      "kind": "crop_caption",
+      "state": "POSSIBLE SOURCES",
+      "correct": false,
+      "wrong": false,
+      "time_error": 2.02,
+      "ms": 13033
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.02,
+      "ms": 13772
+    },
+    {
+      "kind": "crop_caption",
+      "state": "POSSIBLE SOURCES",
+      "correct": false,
+      "wrong": false,
+      "time_error": 2.58,
+      "ms": 15572
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.02,
+      "ms": 10814
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 13500
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.02,
+      "ms": 7245
+    },
+    {
+      "kind": "crop_caption",
+      "state": "POSSIBLE SOURCES",
+      "correct": false,
+      "wrong": false,
+      "time_error": 2.78,
+      "ms": 7591
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.48,
+      "ms": 10416
+    },
+    {
+      "kind": "crop_caption",
+      "state": "POSSIBLE SOURCES",
+      "correct": false,
+      "wrong": false,
+      "time_error": 0.48,
+      "ms": 7684
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.02,
+      "ms": 8582
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 9438
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.02,
+      "ms": 11849
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 8557
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.12,
+      "ms": 7362
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.08,
+      "ms": 7147
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.32,
+      "ms": 9347
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 7276
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 1.02,
+      "ms": 12528
+    },
+    {
+      "kind": "crop_caption",
+      "state": "POSSIBLE SOURCES",
+      "correct": false,
+      "wrong": false,
+      "time_error": 1.02,
+      "ms": 13666
+    },
+    {
+      "kind": "thumbnail",
+      "state": "POSSIBLE SOURCES",
+      "correct": false,
+      "wrong": false,
+      "time_error": 1.02,
+      "ms": 10350
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 7602
+    },
+    {
+      "kind": "thumbnail",
+      "state": "SOURCE FOUND",
+      "correct": true,
+      "wrong": false,
+      "time_error": 0.02,
+      "ms": 14323
+    },
+    {
+      "kind": "crop_caption",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 14346
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 10115
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 6031
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 13501
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 4079
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 5330
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 1162
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 4786
+    },
+    {
+      "kind": "outside",
+      "state": "SEARCH COMPLETE",
+      "correct": false,
+      "wrong": false,
+      "time_error": null,
+      "ms": 10503
+    }
+  ]
+}
